@@ -1,0 +1,35 @@
+{
+  "name": "Playerok",
+  "short_name": "Playerok",
+  "description": "Playerok — маркетплейс игровых товаров и услуг",
+  "lang": "ru",
+  "dir": "auto",
+  "start_url": "https://playerok.com/?source=pwa",
+  "scope": "https://playerok.com",
+  "id": "https://playerok.com/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "theme_color": "#ffffff",
+  "background_color": "#ffffff",
+  "prefer_related_applications": false,
+  "icons": [
+    {
+      "src": "https://playerok.com/favicon-2026/web-app-manifest-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "https://playerok.com/favicon-2026/web-app-manifest-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "https://playerok.com/favicon-2026/web-app-manifest-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
