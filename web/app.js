@@ -13,6 +13,8 @@
   function show(screen) { catalog.classList.toggle('hidden', screen !== 'catalog'); profile.classList.toggle('hidden', screen !== 'profile'); sell.classList.toggle('hidden', screen !== 'sell'); document.querySelectorAll('.bottom-nav button').forEach(x => x.classList.toggle('active', x.dataset.screen === screen)); window.scrollTo({top: 0, behavior: 'smooth'}); }
   document.querySelectorAll('[data-screen]').forEach(button => button.addEventListener('click', () => show(button.dataset.screen)));
   document.querySelector('#sellButton').onclick = () => show('sell');
+  document.querySelector('#sellTopButton').onclick = () => show('sell');
+  document.querySelector('#chatButton').onclick = () => { toast.textContent = 'Чаты будут доступны после первой сделки'; toast.classList.add('show'); setTimeout(() => toast.classList.remove('show'), 1800); };
   document.querySelector('#sellBack').onclick = () => show('catalog');
   document.querySelector('#backButton').onclick = () => { if (tg) tg.close(); else show('catalog'); };
   document.querySelector('#profileButton').onclick = () => show('profile');
