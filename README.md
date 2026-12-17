@@ -30,6 +30,8 @@ python server.py
 
 В репозитории уже добавлен workflow `.github/workflows/pages.yml`: он публикует содержимое папки `web` при каждом push в ветку `main`. На GitHub откройте **Settings → Pages**, выберите **Build and deployment → GitHub Actions**. После завершения workflow адрес будет вида `https://ВАШ-ЛОГИН.github.io/ИМЯ-РЕПОЗИТОРИЯ/`.
 
+Сайт настроен как Telegram Mini App: в `.env` укажите `WEBAPP_URL=https://winowne.github.io/tg-playerok/`. Кнопка «Открыть магазин» использует `web_app` и открывает витрину внутри Telegram. На обычном браузере сайт также работает, но данные профиля Telegram будут доступны только при запуске из бота.
+
 GitHub Pages публикует только статический сайт, не Python-бота и не Flask-сервер. Для собственного домена купите его у регистратора и укажите в **Settings → Pages → Custom domain**, затем настройте DNS по подсказкам GitHub. Для самого бота нужен отдельный постоянно работающий хостинг/VPS.
 
 ## Администратор

@@ -13,13 +13,14 @@ from aiogram.filters import CommandStart
 from aiogram.fsm.context import FSMContext
 from aiogram.fsm.state import State, StatesGroup
 from aiogram.fsm.storage.memory import MemoryStorage
-from aiogram.types import CallbackQuery, InlineKeyboardButton, InlineKeyboardMarkup, Message
+from aiogram.types import CallbackQuery, InlineKeyboardButton, InlineKeyboardMarkup, Message, WebAppInfo
 from dotenv import load_dotenv
 
 load_dotenv()
 
 TOKEN = os.getenv("BOT_TOKEN")
 SHOP_URL = os.getenv("SHOP_URL", "")
+WEBAPP_URL = os.getenv("WEBAPP_URL", "https://winowne.github.io/tg-playerok/")
 DATABASE = os.getenv("DATABASE", "marketplace.sqlite3")
 ADMIN_PASSWORD = os.getenv("ADMIN_PASSWORD", "")
 ADMIN_USERNAMES = {"vinowne"}
@@ -187,11 +188,7 @@ def is_admin(user_id: int, username: str | None) -> bool:
 
 
 def main_menu(show_admin: bool = False) -> InlineKeyboardMarkup:
-    store_button = (
-        InlineKeyboardButton(text="🛍 Открыть магазин", url=SHOP_URL, style="success")
-        if SHOP_URL.startswith(("https://", "http://"))
-        else InlineKeyboardButton(text="🛍 Открыть магазин", callback_data="catalog", style="success")
-    )
+    store_button = InlineKeyboardButton(text="🛍 Открыть магазин", web_app=WebAppInfo(url=WEBAPP_URL))
     keyboard = [
         [store_button],
         [InlineKeyboardButton(text="💰 Каталог", callback_data="catalog"),

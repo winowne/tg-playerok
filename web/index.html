@@ -1,17 +1,25 @@
 <!doctype html>
 <html lang="ru">
 <head>
-  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>MarketHub — торговая площадка</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <meta name="theme-color" content="#101114">
+  <title>MarketHub — Telegram Mini App</title>
   <link rel="stylesheet" href="./style.css">
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
 </head>
 <body>
-  <header class="topbar"><div class="wrap nav"><a class="brand" href="#">market<span>hub</span></a><nav><a class="active" href="#catalog">Каталог</a><a href="#how">Как это работает</a><a href="#support">Поддержка</a></nav><a class="telegram" href="#catalog">Открыть каталог <b>↗</b></a></div></header>
+  <header class="app-header"><button class="icon-button" id="backButton" aria-label="Назад">‹</button><div class="logo">market<span>hub</span></div><button class="icon-button" id="profileButton" aria-label="Профиль">♙</button></header>
   <main>
-    <section class="hero wrap"><div><div class="eyebrow">БЕЗОПАСНЫЕ СДЕЛКИ В TELEGRAM</div><h1>Покупай и продавай<br><em>с уверенностью</em></h1><p>Игровые товары, аккаунты и цифровые услуги от проверенных продавцов на одной площадке.</p><div class="hero-actions"><a class="button primary" href="#catalog">Перейти в каталог <span>→</span></a><a class="button ghost" href="#how">Как это работает</a></div></div><div class="hero-card"><div class="orb">✦</div><div class="floating top">✓ Проверенные продавцы</div><div class="floating bottom">⚡ Сделка защищена</div></div></section>
-    <section class="stats wrap"><div><strong>12 500+</strong><span>товаров на витрине</span></div><div><strong>4.9 <small>★</small></strong><span>средняя оценка</span></div><div><strong>24/7</strong><span>поддержка в боте</span></div><div><strong>99.8%</strong><span>успешных сделок</span></div></section>
-    <section id="catalog" class="wrap catalog"><div class="section-head"><div><div class="eyebrow">ВЫБОР ПОЛЬЗОВАТЕЛЕЙ</div><h2>Популярные категории</h2></div><a class="all" href="#catalog">Смотреть все →</a></div><div class="cards"><article><div class="icon purple">◈</div><h3>Игровые аккаунты</h3><p>Steam, Epic Games, PlayStation и другие</p><a href="#catalog">Открыть категорию <span>→</span></a></article><article><div class="icon orange">◉</div><h3>Игровая валюта</h3><p>Монеты, кристаллы и предметы</p><a href="#catalog">Открыть категорию <span>→</span></a></article><article><div class="icon blue">⌁</div><h3>Цифровые услуги</h3><p>Прокачка, буст и помощь в игре</p><a href="#catalog">Открыть категорию <span>→</span></a></article></div></section>
-    <section id="how" class="how wrap"><div class="eyebrow">ПРОСТО И ПОНЯТНО</div><h2>Как начать пользоваться</h2><div class="steps"><div><b>01</b><h3>Открой бота</h3><p>Нажми кнопку Telegram и запусти бота командой /start.</p></div><div><b>02</b><h3>Выбери товар</h3><p>Найди подходящее предложение в каталоге и свяжись с продавцом.</p></div><div><b>03</b><h3>Получи покупку</h3><p>Безопасно оплати сделку и получи товар в чате.</p></div></div></section>
-    <section id="support" class="cta wrap"><div><div class="eyebrow">ВСЕГДА НА СВЯЗИ</div><h2>Все возможности —<br>в твоём Telegram</h2></div><a class="button primary" href="#support">Запустить бота <span>→</span></a></section>
-  </main><footer><div class="wrap"><span class="brand">market<span>hub</span></span><span>© 2026 MarketHub · Пользовательское соглашение</span></div></footer>
-</body></html>
+    <section class="welcome"><div class="welcome-kicker">ТОРГОВАЯ ПЛОЩАДКА</div><h1>Покупай и продавай<br><strong>безопасно</strong></h1><p>Игровые товары и цифровые услуги от проверенных продавцов.</p></section>
+    <section class="quick-actions"><button class="quick featured" data-screen="catalog"><span>🛍</span><b>Открыть магазин</b><small>Все товары</small><i>›</i></button><button class="quick" data-screen="profile"><span>👤</span><b>Профиль</b><small>Баланс и покупки</small><i>›</i></button></section>
+    <section class="section-title"><div><small>ВЫБОР ПОЛЬЗОВАТЕЛЕЙ</small><h2>Каталог</h2></div><button id="sellButton" class="text-button">Добавить NFT <b>＋</b></button></section>
+    <section id="catalog" class="catalog"><article class="category" data-category="accounts"><div class="category-icon purple">◈</div><div><h3>Игровые аккаунты</h3><p>Steam, Epic Games и другие</p></div><b>›</b></article><article class="category" data-category="currency"><div class="category-icon orange">◉</div><div><h3>Игровая валюта</h3><p>Монеты, предметы и кристаллы</p></div><b>›</b></article><article class="category" data-category="services"><div class="category-icon blue">⌁</div><div><h3>Цифровые услуги</h3><p>Прокачка, буст и помощь</p></div><b>›</b></article></section>
+    <section id="profile" class="screen hidden"><div class="profile-card"><div class="avatar" id="avatar">?</div><div><small>ПРОФИЛЬ</small><h2 id="userName">Гость</h2><p id="userTag">Откройте приложение из Telegram</p></div></div><div class="balance"><small>ВАШ БАЛАНС</small><strong>0.00 ₽</strong><button>Пополнить баланс</button></div></section>
+    <section id="sell" class="screen hidden"><button class="back-link" id="sellBack">‹ Назад</button><small>НОВЫЙ ТОВАР</small><h2>Добавить NFT</h2><p>Отправьте ссылку на NFT в чат с ботом — бот создаст заявку и попросит фотографию.</p><button class="main-button" id="openBot">Открыть чат с ботом <span>↗</span></button></section>
+  </main>
+  <nav class="bottom-nav"><button class="active" data-screen="catalog">⌂<span>Главная</span></button><button data-screen="catalog">▦<span>Каталог</span></button><button data-screen="profile">♙<span>Профиль</span></button></nav>
+  <div id="toast" class="toast"></div>
+  <script src="./app.js"></script>
+</body>
+</html>
