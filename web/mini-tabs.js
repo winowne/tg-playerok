@@ -76,11 +76,11 @@
     if (existing) { existing.classList.add('is-open'); return; }
     var webApp = window.Telegram && window.Telegram.WebApp;
     var user = webApp && webApp.initDataUnsafe && webApp.initDataUnsafe.user || {};
-    var display = user.username ? '@' + user.username : user.first_name || 'Пользователь';
+    var display = user.username ? '@' + user.username : user.first_name || 'юз';
     var avatar = user.photo_url ? '<img src="' + escapeHtml(user.photo_url) + '" alt="">' : escapeHtml((display[0] || '?').toUpperCase());
     var profile = document.createElement('section');
     profile.className = 'telegram-profile-screen is-open';
-    profile.innerHTML = '<div class="telegram-profile-top"><button class="telegram-profile-back" type="button" aria-label="Назад">‹</button><h1 class="telegram-profile-title">Профиль</h1></div><div class="telegram-profile-balance"><span>💳 &nbsp;0 ₽</span><span>Баланс</span></div><div class="telegram-profile-user"><div class="telegram-profile-avatar">' + avatar + '</div><div><h2 class="telegram-profile-name">' + escapeHtml(display) + '</h2><p class="telegram-profile-rating">★★★★★ &nbsp; нет отзывов</p></div></div><div class="telegram-profile-tabs"><button class="telegram-profile-tab active">Мои товары</button><button class="telegram-profile-tab">Покупки</button><button class="telegram-profile-tab">Продажи</button></div><div class="telegram-profile-empty"><h2>Пока пусто</h2></div>';
+    profile.innerHTML = '<div class="telegram-profile-top"><h1 class="telegram-profile-title">Профиль</h1></div><div class="telegram-profile-balance"><span>💳 &nbsp;0 ₽</span><span>Баланс</span></div><div class="telegram-profile-user"><div class="telegram-profile-avatar">' + avatar + '</div><div><h2 class="telegram-profile-name">' + escapeHtml(display) + '</h2><p class="telegram-profile-rating">★★★★★ &nbsp; нет отзывов</p></div></div><div class="telegram-profile-tabs"><button class="telegram-profile-tab active">Мои товары</button><button class="telegram-profile-tab">Покупки</button><button class="telegram-profile-tab">Продажи</button></div><div class="telegram-profile-empty"><h2>Пока пусто</h2></div>';
     document.body.appendChild(profile);
     profile.querySelector('.telegram-profile-back').onclick = function () { profile.classList.remove('is-open'); };
     profile.querySelectorAll('.telegram-profile-tab').forEach(function (button) { button.onclick = function () { profile.querySelectorAll('.telegram-profile-tab').forEach(function (tab) { tab.classList.toggle('active', tab === button); }); }; });
