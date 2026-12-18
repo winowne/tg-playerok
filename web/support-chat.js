@@ -1,5 +1,6 @@
 (function(){
   var tg=window.Telegram&&window.Telegram.WebApp;
+  window.MiniSupportChat=window.MiniSupportChat||{};
   function openChat(event){
     if(event){event.preventDefault();event.stopImmediatePropagation()}
     var backdrop=document.querySelector('.support-chat-backdrop');if(backdrop){backdrop.classList.add('is-open');backdrop.querySelector('textarea').focus();return}
@@ -8,6 +9,7 @@
     backdrop.querySelector('.support-chat-close').onclick=function(){backdrop.classList.remove('is-open')};backdrop.querySelector('.support-chat-back').onclick=function(){backdrop.classList.remove('is-open');var chats=document.querySelector('.mini-chats-screen');if(chats)chats.classList.add('is-open')};backdrop.onclick=function(e){if(e.target===backdrop)backdrop.classList.remove('is-open')};
     backdrop.querySelector('form').onsubmit=function(e){e.preventDefault();var text=input.value.trim();if(!text)return;var history=backdrop.querySelector('.support-chat-history'),empty=history.querySelector('.support-chat-empty');if(empty)empty.remove();var bubble=document.createElement('div');bubble.className='support-chat-message user';bubble.textContent=text;history.appendChild(bubble);input.value='';if(tg&&tg.sendData){tg.sendData(JSON.stringify({type:'support_message',text:text}));backdrop.querySelector('.support-chat-send').disabled=true;backdrop.querySelector('.support-chat-hint').textContent='Сообщение отправлено. Ответ придёт в Telegram.'}else{backdrop.querySelector('.support-chat-hint').textContent='Откройте Mini App внутри Telegram, чтобы отправить сообщение.'}};
   }
+  window.MiniSupportChat.open=function(){openChat()};
   function bind(){document.querySelectorAll('button,a').forEach(function(el){if(/написать в поддержку/i.test(el.textContent||'')){el.addEventListener('click',openChat,true)}})}
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',bind);else bind();
 })();
