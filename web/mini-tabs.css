@@ -64,3 +64,6 @@
 /* Fill the available viewport and tint the safe-area behind the Playerok dock. */
 .mini-owned-screen[data-kind="chats"]{inset:0!important;height:calc(100dvh - 78px - env(safe-area-inset-bottom))!important;box-sizing:border-box!important;padding-bottom:20px!important}
 body:has(.mini-owned-screen[data-kind="chats"].is-open)::after{content:"";position:fixed;z-index:809;left:0;right:0;bottom:0;height:calc(78px + env(safe-area-inset-bottom));background:#111216;pointer-events:none}
+
+/* Let the chat inbox continue underneath the translucent Playerok bottom dock. */
+.mini-owned-screen[data-kind="chats"]{height:100dvh!important;max-height:100dvh!important;bottom:auto!important;padding-bottom:98px!important}
