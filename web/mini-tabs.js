@@ -19,9 +19,8 @@
       document.body.appendChild(screen);
     }
     screen.dataset.kind = kind;
-    screen.innerHTML = '<header class="mini-owned-head"><button class="mini-owned-back" type="button" aria-label="Назад">‹</button><h1>' + title + '</h1></header>' + body;
+    screen.innerHTML = '<header class="mini-owned-head"><h1>' + title + '</h1></header>' + body;
     screen.classList.add('is-open');
-    screen.querySelector('.mini-owned-back').onclick = function () { screen.classList.remove('is-open'); };
     return screen;
   }
 
@@ -56,9 +55,16 @@
   }
 
   function openChats() {
-    var screen = showScreen('chats', 'Чаты', '<button class="mini-owned-chat" type="button"><span>💬</span><span><b>Поддержка ✓</b><small>Написать администратору</small></span><span>›</span></button>');
-    screen.querySelector('.mini-owned-chat').onclick = function () {
-      screen.classList.remove('is-open');
+    var screen = showScreen('chats', 'Чаты', '<div class="mini-chat-layout"><aside class="mini-chat-list"><button class="mini-chat-row" type="button" data-dialog="support"><span class="mini-chat-avatar">💬</span><span class="mini-chat-row-copy"><b>Поддержка <span class="mini-chat-verified">✓</span></b><small>Задать вопрос</small></span><span class="mini-chat-online"></span></button><button class="mini-chat-row" type="button" data-dialog="notifications"><span class="mini-chat-avatar mini-chat-avatar-notice">🔔</span><span class="mini-chat-row-copy"><b>Уведомления <span class="mini-chat-verified">✓</span></b><small>Добро пожаловать на площадку</small></span><span class="mini-chat-unread">1</span></button></aside><section class="mini-chat-conversation"><div class="mini-chat-placeholder"><span>💬</span><p>Выберите диалог для переписки</p></div><div class="mini-chat-thread" hidden><header class="mini-chat-thread-head"><span class="mini-chat-avatar">💬</span><b>Поддержка <span class="mini-chat-verified">✓</span></b></header><div class="mini-chat-thread-body"><p>Здравствуйте! Напишите вопрос — мы передадим его администратору.</p><button class="mini-chat-write" type="button">Написать сообщение</button></div></div></section></div>');
+    screen.querySelectorAll('[data-dialog]').forEach(function (row) {
+      row.onclick = function () {
+        screen.querySelector('.mini-chat-layout').classList.add('has-dialog');
+        screen.querySelectorAll('.mini-chat-row').forEach(function (item) { item.classList.toggle('selected', item === row); });
+        screen.querySelector('.mini-chat-placeholder').hidden = true;
+        screen.querySelector('.mini-chat-thread').hidden = false;
+      };
+    });
+    screen.querySelector('.mini-chat-write').onclick = function () {
       var supportButton = Array.prototype.find.call(document.querySelectorAll('button,a'), function (button) { return /написать в поддержку/i.test(button.textContent || ''); });
       if (supportButton) supportButton.click();
       else if (window.MiniSupportChat && window.MiniSupportChat.open) window.MiniSupportChat.open();

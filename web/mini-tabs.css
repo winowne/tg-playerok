@@ -6,3 +6,30 @@
 /* The Playerok fixed bottom bar must remain visible above custom tab screens. */
 .mini-owned-screen{bottom:76px!important;padding-bottom:18px!important}.telegram-profile-screen.is-open{z-index:1900!important;bottom:76px!important;overflow:auto!important}.support-chat-backdrop{z-index:2100!important}
 .flex.lg\:gap-6{position:relative;z-index:2001}
+
+/* Chat list and thread layout matching Playerok's desktop conversation screen. */
+.mini-owned-screen[data-kind="chats"]{padding:26px 28px 20px!important;background:#101218!important}
+.mini-owned-screen[data-kind="chats"] .mini-owned-head{max-width:none;margin:10px 0 24px}
+.mini-owned-screen[data-kind="chats"] .mini-owned-head h1{font-size:30px;font-weight:700}
+.mini-chat-layout{display:grid;grid-template-columns:minmax(300px,430px) minmax(0,1fr);min-height:calc(100% - 70px);margin:-26px -28px -20px;border-top:1px solid #282b33}
+.mini-chat-list{border-right:1px solid #292c34;padding:22px 0}
+.mini-chat-row{display:flex;align-items:center;gap:18px;width:100%;min-height:112px;padding:14px 28px;border:0;border-bottom:1px solid #292c34;background:transparent;color:#f4f5f7;text-align:left}
+.mini-chat-row:hover,.mini-chat-row.selected{background:#1b1e26}
+.mini-chat-avatar{display:grid;flex:0 0 76px;width:76px;height:76px;place-items:center;border-radius:50%;background:linear-gradient(135deg,#754cff,#b8a1ff);font-size:30px}
+.mini-chat-avatar-notice{background:linear-gradient(135deg,#7629ef,#f0ac27)}
+.mini-chat-row-copy{display:flex;min-width:0;flex:1;flex-direction:column;gap:5px}
+.mini-chat-row-copy b{font-size:23px;white-space:nowrap}
+.mini-chat-row-copy small{overflow:hidden;color:#aeb8c8;font-size:19px;text-overflow:ellipsis;white-space:nowrap}
+.mini-chat-verified{display:inline-grid;width:20px;height:20px;place-items:center;border-radius:50%;background:#3478ff;color:#fff;font-size:14px;vertical-align:2px}
+.mini-chat-online{width:20px;height:20px;border-radius:50%;background:#14b86a}
+.mini-chat-unread{display:grid;width:34px;height:34px;place-items:center;border-radius:50%;background:#3478ff;color:#fff;font-size:18px}
+.mini-chat-conversation{display:grid;min-width:0;place-items:center;color:#aeb8c8}
+.mini-chat-placeholder{text-align:center}
+.mini-chat-placeholder>span{font-size:54px}
+.mini-chat-placeholder p{font-size:19px}
+.mini-chat-thread{align-self:stretch;width:100%;position:relative}
+.mini-chat-thread-head{display:flex;align-items:center;gap:14px;padding:16px 22px;border-bottom:1px solid #292c34;color:#fff;font-size:19px}
+.mini-chat-thread-head .mini-chat-avatar{flex-basis:46px;width:46px;height:46px;font-size:21px}
+.mini-chat-thread-body{padding:24px;color:#c6cbd6}
+.mini-chat-write{padding:11px 16px;border:0;border-radius:10px;background:#3478ff;color:#fff}
+@media(max-width:700px){.mini-owned-screen[data-kind="chats"]{padding:18px 16px 14px!important}.mini-owned-screen[data-kind="chats"] .mini-owned-head{margin:4px 0 16px}.mini-owned-screen[data-kind="chats"] .mini-owned-head h1{font-size:25px}.mini-chat-layout{display:block;min-height:0;margin:0;border:0}.mini-chat-list{padding:0;border:0}.mini-chat-row{min-height:82px;padding:12px 4px;gap:12px}.mini-chat-avatar{flex-basis:54px;width:54px;height:54px;font-size:23px}.mini-chat-row-copy b{font-size:17px}.mini-chat-row-copy small{font-size:14px}.mini-chat-online{width:13px;height:13px}.mini-chat-unread{width:25px;height:25px;font-size:14px}.mini-chat-conversation{display:none}.mini-chat-layout.has-dialog .mini-chat-list{display:none}.mini-chat-layout.has-dialog .mini-chat-conversation{display:grid;min-height:260px}.mini-chat-layout.has-dialog .mini-chat-thread{display:block}}
