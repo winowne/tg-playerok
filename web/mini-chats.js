@@ -5,7 +5,7 @@
     var support=document.querySelector('.support-chat-backdrop');if(support)support.classList.add('is-open');
   }
   function openChats(event){
-    if(event){event.preventDefault();event.stopImmediatePropagation()}
+    if(event){event.preventDefault();event.stopPropagation()}
     var screen=document.querySelector('.mini-chats-screen');
     if(!screen){
       screen=document.createElement('section');screen.className='mini-chats-screen is-open';screen.setAttribute('aria-label','Чаты');
@@ -13,8 +13,12 @@
       document.body.appendChild(screen);screen.querySelector('.mini-chats-back').onclick=function(){screen.classList.remove('is-open')};screen.querySelector('.mini-chat-support').onclick=openSupport;
     }else screen.classList.add('is-open');
   }
-  function bind(){
-    document.querySelectorAll('button,a,[role="button"]').forEach(function(el){var text=(el.textContent||'').trim(),label=(el.getAttribute('aria-label')||'').toLowerCase(),href=el.getAttribute('href')||'';if(/^чаты$/i.test(text)||label==='чаты'||/chat/i.test(href)){el.addEventListener('click',openChats,true)}});
-  }
-  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',bind);else bind();
+  document.addEventListener('click',function(event){
+    var el=event.target.closest('a,button,[role="button"]');
+    if(!el)return;
+    var label=((el.getAttribute('aria-label')||'')+' '+(el.getAttribute('title')||'')+' '+(el.textContent||'')).trim();
+    var href=el.getAttribute('href')||'';
+    var chatNav=el.closest('nav')&&(/chat/i.test(href)||/чаты/i.test(label));
+    if(chatNav)openChats(event);
+  },true);
 })();
