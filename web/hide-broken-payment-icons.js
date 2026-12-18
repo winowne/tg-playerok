@@ -1,11 +1,20 @@
 (function(){
-  var labels=/банк|зару|сбп|карт/i;
+  var labels=/банк|зару|сбп|карт|visa|mastercard/i;
   function clean(root){
-    (root||document).querySelectorAll('img').forEach(function(img){
+    var scope=root||document;
+    scope.querySelectorAll('h1,h2,h3,h4,h5,h6,[role="heading"]').forEach(function(title){
+      if(!/способы оплаты/i.test((title.textContent||'').trim())) return;
+      var section=title.parentElement;
+      for(var i=0;i<4&&section;i++,section=section.parentElement){
+        if((section.textContent||'').length<700){section.remove();return}
+      }
+      title.remove();
+    });
+    scope.querySelectorAll('img').forEach(function(img){
       var value=((img.getAttribute('alt')||'')+' '+(img.getAttribute('src')||'')).trim();
       if(!labels.test(value)) return;
       var box=img.parentElement;
-      if(box && box.textContent.trim().length<80) box.remove(); else img.remove();
+      if(box && box.textContent.trim().length<100) box.remove(); else img.remove();
     });
   }
   function boot(){
