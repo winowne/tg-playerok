@@ -33,3 +33,7 @@
 .telegram-profile-empty p{margin:0 0 33px;font-size:17px}
 .telegram-profile-sell{width:100%;min-height:50px;border:0;border-radius:10px;background:#2864ef;color:#fff;font-size:19px;font-weight:700;box-shadow:0 3px 0 #174ac4}
 @media(max-width:520px){.telegram-profile-screen{inset:0 0 76px;padding:12px 18px 20px}.telegram-profile-top{margin-bottom:17px}.telegram-profile-user{gap:28px;margin:0 8px 32px}.telegram-profile-avatar{width:74px;height:74px;flex-basis:74px}.telegram-profile-name{font-size:25px}.telegram-profile-tab{padding:13px 6px;font-size:18px}.telegram-profile-empty{margin-top:58px}}
+
+/* Keep the Playerok dock above this full-height custom profile. */
+.telegram-profile-screen.is-open{z-index:809!important;inset:0!important;height:100dvh!important;box-sizing:border-box!important;overflow-x:hidden!important;overflow-y:auto!important;scrollbar-width:none!important;-ms-overflow-style:none!important;padding-bottom:98px!important}
+.telegram-profile-screen::-webkit-scrollbar{display:none!important;width:0!important;height:0!important}
