@@ -2,3 +2,7 @@
 
 /* Keep Playerok mobile tabs above every custom Mini App screen. */
 .mini-owned-screen{bottom:calc(64px + env(safe-area-inset-bottom))!important;padding-bottom:18px!important}.telegram-profile-screen.is-open{z-index:1900!important;bottom:calc(64px + env(safe-area-inset-bottom))!important;overflow:auto!important}.support-chat-backdrop{z-index:2000!important}.support-chat{max-height:calc(100dvh - 80px - env(safe-area-inset-bottom))!important;overflow:auto}
+
+/* The Playerok fixed bottom bar must remain visible above custom tab screens. */
+.mini-owned-screen{bottom:76px!important;padding-bottom:18px!important}.telegram-profile-screen.is-open{z-index:1900!important;bottom:76px!important;overflow:auto!important}.support-chat-backdrop{z-index:2100!important}
+.flex.lg\:gap-6{position:relative;z-index:2001}
