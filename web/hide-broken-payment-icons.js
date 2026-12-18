@@ -4,12 +4,12 @@
     var scope=root||document;
     scope.querySelectorAll('h1,h2,h3,h4,h5,h6,[role="heading"]').forEach(function(title){
       if(!/способы оплаты/i.test((title.textContent||'').trim())) return;
+      title.remove();
       var section=title.parentElement;
       for(var i=0;i<7&&section;i++,section=section.parentElement){
         var text=(section.textContent||'').trim();
         if(/информация|политика конфиденциальности|пользовательское соглашение/i.test(text)&&text.length<1800){section.remove();return}
       }
-      title.remove();
     });
     scope.querySelectorAll('img').forEach(function(img){
       var value=((img.getAttribute('alt')||'')+' '+(img.getAttribute('src')||'')).trim();
