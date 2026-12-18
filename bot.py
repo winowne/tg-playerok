@@ -293,25 +293,38 @@ async def start(message: Message, state: FSMContext) -> None:
 
 @router.message(F.web_app_data)
 async def support_web_app_message(message: Message, bot: Bot) -> None:
-    """Receive support messages sent by Telegram.WebApp.sendData."""
+    """Receive Mini App support messages and seller applications."""
     try:
         payload = json.loads(message.web_app_data.data)
     except (TypeError, json.JSONDecodeError):
         return
-    if payload.get("type") != "support_message":
+    payload_type = payload.get("type")
+    if payload_type not in {"support_message", "sell_request"}:
         return
-    text = str(payload.get("text", "")).strip()
-    if not text or len(text) > 4000:
-        await message.answer("Сообщение пустое или слишком длинное. Максимум — 4000 символов.")
-        return
+    if payload_type == "sell_request":
+        title = str(payload.get("title", "")).strip()
+        description = str(payload.get("description", "")).strip()
+        if not title or len(title) > 160 or len(description) > 2000:
+            await message.answer("Заявка некорректна. Проверьте название и описание товара.")
+            return
+        text = (
+            "🛍 <b>Заявка на размещение товара</b>\n\n"
+            f"Название: {html.escape(title)}\n"
+            f"Описание: {html.escape(description or 'не указано')}"
+        )
+    else:
+        text = str(payload.get("text", "")).strip()
+        if not text or len(text) > 4000:
+            await message.answer("Сообщение пустое или слишком длинное. Максимум — 4000 символов.")
+            return
     register_user(message)
     user = message.from_user
     username = f"@{user.username}" if user.username else "без username"
     admin_text = (
-        "📩 <b>Новое сообщение в поддержку</b>\n\n"
-        f"От: {html.escape(user.full_name)} ({html.escape(username)})\n"
-        f"ID: <code>{user.id}</code>\n\n"
-        f"{html.escape(text)}"
+        ("📩 <b>Новое сообщение в поддержку</b>\n\n" if payload_type == "support_message" else "")
+        + f"От: {html.escape(user.full_name)} ({html.escape(username)})\n"
+        + f"ID: <code>{user.id}</code>\n\n"
+        + html.escape(text)
     )
     sent = False
     for admin_id in admin_chat_ids():
@@ -321,7 +334,8 @@ async def support_web_app_message(message: Message, bot: Bot) -> None:
         except Exception:
             logging.exception("Не удалось отправить сообщение поддержки администратору %s", admin_id)
     if sent:
-        await message.answer("✅ Сообщение отправлено в поддержку.")
+        confirmation = "Сообщение отправлено в поддержку." if payload_type == "support_message" else "Заявка на продажу отправлена администратору."
+        await message.answer(f"✅ {confirmation}")
     else:
         await message.answer("Не удалось отправить сообщение. Откройте бота через /start и попробуйте ещё раз.")
 
