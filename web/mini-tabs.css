@@ -100,3 +100,12 @@ body:has(.mini-owned-screen[data-kind="chats"].is-open)::after{content:"";positi
 .mini-owned-screen[data-kind="profile"] .telegram-profile-empty h2{margin:0 0 9px;color:#e7e7ea;font-size:25px}
 .mini-owned-screen[data-kind="profile"] .telegram-profile-empty p{margin:0 0 33px;font-size:17px}
 .mini-owned-screen[data-kind="profile"] .telegram-profile-sell{width:100%;min-height:50px;border:0;border-radius:10px;background:#2864ef;color:#fff;font-size:19px;font-weight:700;box-shadow:0 3px 0 #174ac4}
+
+/* Keep Playerok's fixed bottom bar above custom profile and chat screens. */
+.mini-owned-screen,.telegram-profile-screen.is-open{z-index:809!important}
+.mini-owned-screen[data-kind="profile"]{height:100dvh!important;max-height:100dvh!important;overflow-y:auto!important;overflow-x:hidden!important;scrollbar-width:none!important;-ms-overflow-style:none!important}
+.mini-owned-screen[data-kind="profile"]::-webkit-scrollbar,.mini-owned-screen[data-kind="chats"]::-webkit-scrollbar,.telegram-profile-screen::-webkit-scrollbar{display:none!important;width:0!important;height:0!important}
+.mini-owned-screen[data-kind="chats"]{overflow-y:auto!important;overflow-x:hidden!important;scrollbar-width:none!important;-ms-overflow-style:none!important}
+.telegram-profile-screen.is-open{overflow-y:auto!important;overflow-x:hidden!important;scrollbar-width:none!important;-ms-overflow-style:none!important}
+html,body{overflow-x:hidden!important;scrollbar-width:none!important;-ms-overflow-style:none!important}
+html::-webkit-scrollbar,body::-webkit-scrollbar{display:none!important;width:0!important;height:0!important}
