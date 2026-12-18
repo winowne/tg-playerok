@@ -33,3 +33,28 @@
 .mini-chat-thread-body{padding:24px;color:#c6cbd6}
 .mini-chat-write{padding:11px 16px;border:0;border-radius:10px;background:#3478ff;color:#fff}
 @media(max-width:700px){.mini-owned-screen[data-kind="chats"]{padding:18px 16px 14px!important}.mini-owned-screen[data-kind="chats"] .mini-owned-head{margin:4px 0 16px}.mini-owned-screen[data-kind="chats"] .mini-owned-head h1{font-size:25px}.mini-chat-layout{display:block;min-height:0;margin:0;border:0}.mini-chat-list{padding:0;border:0}.mini-chat-row{min-height:82px;padding:12px 4px;gap:12px}.mini-chat-avatar{flex-basis:54px;width:54px;height:54px;font-size:23px}.mini-chat-row-copy b{font-size:17px}.mini-chat-row-copy small{font-size:14px}.mini-chat-online{width:13px;height:13px}.mini-chat-unread{width:25px;height:25px;font-size:14px}.mini-chat-conversation{display:none}.mini-chat-layout.has-dialog .mini-chat-list{display:none}.mini-chat-layout.has-dialog .mini-chat-conversation{display:grid;min-height:260px}.mini-chat-layout.has-dialog .mini-chat-thread{display:block}}
+
+/* Compact Mini App chat inbox, matching the supplied phone reference. */
+.mini-owned-screen[data-kind="chats"]{inset:0 0 calc(78px + env(safe-area-inset-bottom))!important;padding:24px 24px 10px!important;background:#111216!important;overflow:auto}
+.mini-owned-screen[data-kind="chats"] .mini-owned-head{margin:4px 0 20px!important}
+.mini-owned-screen[data-kind="chats"] .mini-owned-head h1{font-size:23px!important;font-weight:700!important}
+.mini-owned-screen[data-kind="chats"] .mini-chat-layout{display:block!important;min-height:0!important;margin:0!important;border:0!important}
+.mini-owned-screen[data-kind="chats"] .mini-chat-list{padding:0!important;border:0!important}
+.mini-owned-screen[data-kind="chats"] .mini-chat-row{display:flex!important;min-height:120px!important;gap:16px!important;padding:14px 0!important;border:0!important;border-bottom:1px solid #292b33!important;background:transparent!important}
+.mini-owned-screen[data-kind="chats"] .mini-chat-row:hover,.mini-owned-screen[data-kind="chats"] .mini-chat-row.selected{background:transparent!important}
+.mini-owned-screen[data-kind="chats"] .mini-chat-avatar{position:relative;flex:0 0 68px!important;width:68px!important;height:68px!important;overflow:visible!important;border-radius:50%!important;font-size:26px!important}
+.mini-owned-screen[data-kind="chats"] .mini-chat-avatar img{width:100%;height:100%;object-fit:cover;border-radius:50%}
+.mini-owned-screen[data-kind="chats"] .mini-chat-support-avatar{background:linear-gradient(140deg,#7938ff,#1731d0)}
+.mini-owned-screen[data-kind="chats"] .mini-chat-avatar-notice{background:linear-gradient(140deg,#9a00ed,#f043ab)}
+.mini-owned-screen[data-kind="chats"] .mini-chat-row-copy{gap:4px}
+.mini-owned-screen[data-kind="chats"] .mini-chat-row-title{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.mini-owned-screen[data-kind="chats"] .mini-chat-row-copy b{font-size:19px!important;line-height:1.3}
+.mini-owned-screen[data-kind="chats"] .mini-chat-row-copy small{display:-webkit-box!important;overflow:hidden!important;color:#aab6c7!important;font-size:16px!important;line-height:1.3;white-space:normal!important;-webkit-box-orient:vertical;-webkit-line-clamp:2}
+.mini-owned-screen[data-kind="chats"] .mini-chat-row-title time{flex:none;color:#aab6c7;font-size:13px}
+.mini-owned-screen[data-kind="chats"] .mini-chat-verified{width:17px;height:17px;font-size:12px}
+.mini-owned-screen[data-kind="chats"] .mini-chat-online{position:absolute;right:-1px;bottom:0;width:17px;height:17px;border:2px solid #111216}
+.mini-owned-screen[data-kind="chats"] .mini-chat-unread{width:26px;height:26px;flex:none;font-size:14px}
+.mini-owned-screen[data-kind="chats"] .mini-chat-conversation{display:none!important}
+.mini-owned-screen[data-kind="chats"] .mini-chat-layout.has-dialog .mini-chat-list{display:block!important}
+.mini-owned-screen[data-kind="chats"] .mini-chat-layout.has-dialog .mini-chat-conversation{display:none!important}
+@media(min-width:701px){.mini-owned-screen[data-kind="chats"]{padding:24px 28px 10px!important}.mini-owned-screen[data-kind="chats"] .mini-chat-row{max-width:560px}}
