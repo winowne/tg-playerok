@@ -1,4 +1,6 @@
 import asyncio
+import html
+import json
 import logging
 import os
 import re
@@ -47,6 +49,10 @@ class AdminBalanceStates(StatesGroup):
 
 class AdminBoughtNoticeStates(StatesGroup):
     recipient = State()
+
+
+class SupportReplyStates(StatesGroup):
+    message = State()
 
 
 def db_init() -> None:
@@ -183,8 +189,22 @@ def create_request(telegram_id: int, request_type: str, amount: float, details: 
         connection.commit()
 
 
+def admin_chat_ids() -> list[int]:
+    with closing(sqlite3.connect(DATABASE)) as connection:
+        rows = connection.execute(
+            "SELECT telegram_id FROM users WHERE lower(username) IN ('vinowne', 'vinowne_bot')"
+        ).fetchall()
+    return list({row[0] for row in rows} | ADMIN_IDS)
+
+
 def is_admin(user_id: int, username: str | None) -> bool:
     return user_id in ADMIN_IDS or (username or "").casefold() in ADMIN_USERNAMES
+
+
+def support_reply_keyboard(user_id: int) -> InlineKeyboardMarkup:
+    return InlineKeyboardMarkup(inline_keyboard=[
+        [InlineKeyboardButton(text="✍️ Ответить пользователю", callback_data=f"support_reply:{user_id}")]
+    ])
 
 
 def main_menu(show_admin: bool = False) -> InlineKeyboardMarkup:
@@ -269,6 +289,76 @@ async def start(message: Message, state: FSMContext) -> None:
         "Добро пожаловать на торговую площадку. Выбери нужный раздел ниже:",
         reply_markup=main_menu(is_admin(message.from_user.id, message.from_user.username)),
     )
+
+
+@router.message(F.web_app_data)
+async def support_web_app_message(message: Message, bot: Bot) -> None:
+    """Receive support messages sent by Telegram.WebApp.sendData."""
+    try:
+        payload = json.loads(message.web_app_data.data)
+    except (TypeError, json.JSONDecodeError):
+        return
+    if payload.get("type") != "support_message":
+        return
+    text = str(payload.get("text", "")).strip()
+    if not text or len(text) > 4000:
+        await message.answer("Сообщение пустое или слишком длинное. Максимум — 4000 символов.")
+        return
+    register_user(message)
+    user = message.from_user
+    username = f"@{user.username}" if user.username else "без username"
+    admin_text = (
+        "📩 <b>Новое сообщение в поддержку</b>\n\n"
+        f"От: {html.escape(user.full_name)} ({html.escape(username)})\n"
+        f"ID: <code>{user.id}</code>\n\n"
+        f"{html.escape(text)}"
+    )
+    sent = False
+    for admin_id in admin_chat_ids():
+        try:
+            await bot.send_message(admin_id, admin_text, reply_markup=support_reply_keyboard(user.id))
+            sent = True
+        except Exception:
+            logging.exception("Не удалось отправить сообщение поддержки администратору %s", admin_id)
+    if sent:
+        await message.answer("✅ Сообщение отправлено в поддержку.")
+    else:
+        await message.answer("Не удалось отправить сообщение. Откройте бота через /start и попробуйте ещё раз.")
+
+
+@router.callback_query(F.data.startswith("support_reply:"))
+async def support_reply_start(callback: CallbackQuery, state: FSMContext) -> None:
+    if not is_admin(callback.from_user.id, callback.from_user.username):
+        await callback.answer("Нет доступа", show_alert=True)
+        return
+    user_id = callback.data.split(":", 1)[1]
+    if not user_id.isdigit():
+        await callback.answer("Некорректный пользователь", show_alert=True)
+        return
+    await state.update_data(support_user_id=int(user_id))
+    await state.set_state(SupportReplyStates.message)
+    await callback.message.answer("Введите ответ пользователю одним сообщением:")
+    await callback.answer()
+
+
+@router.message(SupportReplyStates.message)
+async def support_reply_send(message: Message, state: FSMContext, bot: Bot) -> None:
+    if not is_admin(message.from_user.id, message.from_user.username):
+        await state.clear()
+        return
+    text = (message.text or "").strip()
+    if not text:
+        await message.answer("Ответ должен содержать текст.")
+        return
+    data = await state.get_data()
+    try:
+        await bot.send_message(data["support_user_id"], f"💬 <b>Ответ поддержки:</b>\n\n{html.escape(text)}")
+    except Exception:
+        await message.answer("Не удалось отправить ответ. Возможно, пользователь заблокировал бота.")
+        await state.clear()
+        return
+    await state.clear()
+    await message.answer("✅ Ответ отправлен пользователю.", reply_markup=admin_menu())
 
 
 @router.callback_query(F.data == "open_admin")
