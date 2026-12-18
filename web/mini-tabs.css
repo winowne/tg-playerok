@@ -119,3 +119,7 @@ html::-webkit-scrollbar,body::-webkit-scrollbar{display:none!important;width:0!i
 .mini-owned-screen[data-kind="chats"] .mini-chat-unread{position:relative;z-index:1;margin-left:-34px;transform:translateX(4px)}
 .mini-owned-screen[data-kind="chats"],.mini-owned-screen[data-kind="profile"]{scrollbar-width:none!important;-ms-overflow-style:none!important}
 .mini-owned-screen[data-kind="chats"]::-webkit-scrollbar,.mini-owned-screen[data-kind="profile"]::-webkit-scrollbar{display:none!important;width:0!important;height:0!important}
+
+/* Standalone profile layer must cover the entire viewport, including the page gutter. */
+body:has(.telegram-profile-screen.is-open){overflow:hidden!important;background:#14161a!important}
+html:has(.telegram-profile-screen.is-open),body:has(.telegram-profile-screen.is-open){background:#14161a!important;overscroll-behavior:none!important}

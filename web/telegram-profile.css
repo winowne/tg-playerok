@@ -37,3 +37,10 @@
 /* Keep the Playerok dock above this full-height custom profile. */
 .telegram-profile-screen.is-open{z-index:809!important;inset:0!important;height:100dvh!important;box-sizing:border-box!important;overflow-x:hidden!important;overflow-y:auto!important;scrollbar-width:none!important;-ms-overflow-style:none!important;padding-bottom:98px!important}
 .telegram-profile-screen::-webkit-scrollbar{display:none!important;width:0!important;height:0!important}
+
+/* Extend the profile canvas edge-to-edge; leave the fixed Playerok bar above it. */
+.telegram-profile-screen.is-open{position:fixed!important;inset:0!important;width:100vw!important;height:100dvh!important;min-height:100dvh!important;max-height:none!important;margin:0!important;transform:none!important;box-sizing:border-box!important;overflow-x:hidden!important;overflow-y:auto!important;padding:12px 18px calc(98px + env(safe-area-inset-bottom))!important;background:#14161a!important;z-index:809!important}
+.telegram-profile-screen.is-open::before{content:"";position:fixed;inset:0;z-index:-1;background:#14161a;pointer-events:none}
+.telegram-profile-screen.is-open .telegram-profile-avatar{background:#eef0f5!important}
+.telegram-profile-screen.is-open .telegram-profile-default-avatar{fill:#eef0f5!important}
+.telegram-profile-screen.is-open .telegram-profile-default-avatar .avatar-cutout{fill:#14161a!important}
