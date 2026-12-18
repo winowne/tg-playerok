@@ -67,3 +67,36 @@ body:has(.mini-owned-screen[data-kind="chats"].is-open)::after{content:"";positi
 
 /* Let the chat inbox continue underneath the translucent Playerok bottom dock. */
 .mini-owned-screen[data-kind="chats"]{height:100dvh!important;max-height:100dvh!important;bottom:auto!important;padding-bottom:98px!important}
+
+/* Profile screen styled to match the supplied Playerok reference. */
+.mini-owned-screen[data-kind="profile"]{inset:0!important;height:100dvh!important;max-height:100dvh!important;bottom:auto!important;box-sizing:border-box!important;overflow:auto;padding:12px 18px 98px!important;background:#14161a!important;color:#e9e9ec!important;font-family:Inter,Arial,sans-serif}
+.mini-owned-screen[data-kind="profile"] .telegram-profile-top{position:relative;display:flex;min-height:36px;align-items:center;justify-content:center;margin:0 0 17px}
+.mini-owned-screen[data-kind="profile"] .telegram-profile-title{margin:0;font-size:20px;font-weight:750;text-align:center}
+.mini-owned-screen[data-kind="profile"] .telegram-profile-menu{position:absolute;left:0;top:50%;display:flex;width:27px;height:24px;transform:translateY(-50%);flex-direction:column;justify-content:space-around;padding:2px 1px;border:0;background:transparent}
+.mini-owned-screen[data-kind="profile"] .telegram-profile-menu span{height:2px;width:24px;border-radius:2px;background:#e5e5e8}
+.mini-owned-screen[data-kind="profile"] .telegram-profile-balance{height:65px;box-sizing:border-box;justify-content:flex-start;gap:15px;margin:0 0 34px;padding:0 21px;border-radius:10px;background:#292a33;font-size:21px}
+.mini-owned-screen[data-kind="profile"] .telegram-profile-wallet{display:grid;width:35px;height:35px;place-items:center}
+.mini-owned-screen[data-kind="profile"] .telegram-profile-wallet svg{width:35px;height:35px;fill:#2674ff}
+.mini-owned-screen[data-kind="profile"] .telegram-profile-wallet svg path:first-child{fill:#59a0ff}
+.mini-owned-screen[data-kind="profile"] .telegram-profile-wallet svg circle{fill:#b7d8ff}
+.mini-owned-screen[data-kind="profile"] .telegram-profile-balance-arrow{margin-left:auto;font-size:36px;line-height:1}
+.mini-owned-screen[data-kind="profile"] .telegram-profile-user{gap:28px;margin:0 8px 32px}
+.mini-owned-screen[data-kind="profile"] .telegram-profile-avatar{display:flex;width:74px;height:74px;flex:0 0 74px;align-items:center;justify-content:center;overflow:hidden;border-radius:50%;background:#eef0f5}
+.mini-owned-screen[data-kind="profile"] .telegram-profile-default-avatar{display:block;width:100%;height:100%;fill:#eef0f5}
+.mini-owned-screen[data-kind="profile"] .telegram-profile-default-avatar .avatar-cutout{fill:#14161a}
+.mini-owned-screen[data-kind="profile"] .telegram-profile-avatar img{width:100%;height:100%;object-fit:cover;border-radius:50%}
+.mini-owned-screen[data-kind="profile"] .telegram-profile-name{margin:0 0 4px;font-size:25px;line-height:1.15}
+.mini-owned-screen[data-kind="profile"] .telegram-profile-rating{margin:0 0 10px;color:#9699a2;font-size:16px}
+.mini-owned-screen[data-kind="profile"] .telegram-profile-stars{color:#7b7e87;letter-spacing:1px}
+.mini-owned-screen[data-kind="profile"] .telegram-profile-date{margin:0;color:#a2a4ad;font-size:15px}
+.mini-owned-screen[data-kind="profile"] .telegram-profile-tabs{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:10px;margin:0 0 20px}
+.mini-owned-screen[data-kind="profile"] .telegram-profile-tab{min-width:0;padding:13px 6px;border:0;border-radius:28px;background:#292a33;color:#f3f4f8;font:inherit;font-size:18px;white-space:nowrap}
+.mini-owned-screen[data-kind="profile"] .telegram-profile-tab.active{background:#2864ef;font-weight:700}
+.mini-owned-screen[data-kind="profile"] .telegram-profile-subtabs{display:flex;gap:10px}
+.mini-owned-screen[data-kind="profile"] .telegram-profile-subtab{padding:11px 20px;border:0;border-radius:25px;background:#292a33;color:#f3f4f8;font:inherit;font-size:17px}
+.mini-owned-screen[data-kind="profile"] .telegram-profile-subtab.active{background:#2864ef;font-weight:700}
+.mini-owned-screen[data-kind="profile"] .telegram-profile-empty{max-width:420px;margin:58px auto 0;color:#a6a8b1;text-align:center}
+.mini-owned-screen[data-kind="profile"] .telegram-profile-empty .emoji{display:block;margin-bottom:15px;font-size:58px}
+.mini-owned-screen[data-kind="profile"] .telegram-profile-empty h2{margin:0 0 9px;color:#e7e7ea;font-size:25px}
+.mini-owned-screen[data-kind="profile"] .telegram-profile-empty p{margin:0 0 33px;font-size:17px}
+.mini-owned-screen[data-kind="profile"] .telegram-profile-sell{width:100%;min-height:50px;border:0;border-radius:10px;background:#2864ef;color:#fff;font-size:19px;font-weight:700;box-shadow:0 3px 0 #174ac4}
