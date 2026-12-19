@@ -222,15 +222,14 @@ def webapp_url_for(user=None) -> str:
 
 
 def main_menu(show_admin: bool = False, user=None) -> InlineKeyboardMarkup:
+    store_button = InlineKeyboardButton(
+        text="🛍 Открыть магазин",
+        web_app=WebAppInfo(url=webapp_url_for(user)),
+    )
     keyboard = [
-        [InlineKeyboardButton(text="▣ Каталог", callback_data="catalog"),
-         InlineKeyboardButton(text="◎ Профиль", callback_data="profile")],
-        [InlineKeyboardButton(text="ϟ Услуги", callback_data="services"),
-         InlineKeyboardButton(text="⚒ Инструменты", callback_data="tools")],
-        [InlineKeyboardButton(text="⊕ Сайт", web_app=WebAppInfo(url=webapp_url_for(user))),
-         InlineKeyboardButton(text="✣ Заказ под себя", callback_data="custom_order")],
-        [InlineKeyboardButton(text="✉ Почты", callback_data="mailboxes"),
-         InlineKeyboardButton(text="◯ Поддержка", callback_data="support_menu")],
+        [store_button],
+        [InlineKeyboardButton(text="💰 Каталог", callback_data="catalog"),
+         InlineKeyboardButton(text="👤 Профиль", callback_data="profile")],
     ]
     if show_admin:
         keyboard.append([InlineKeyboardButton(text="🛠 Админ-панель", callback_data="open_admin")])
