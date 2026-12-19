@@ -29,6 +29,12 @@
   }
 
   function telegramUser(webApp) {
+    if (window.TgUser && window.TgUser.get) {
+      var shared = window.TgUser.get();
+      if (shared.username || shared.fullName || shared.photoUrl) {
+        return {username: shared.username, first_name: shared.fullName, photo_url: shared.photoUrl};
+      }
+    }
     var user = webApp && webApp.initDataUnsafe && webApp.initDataUnsafe.user;
     if (user && (user.username || user.first_name || user.photo_url)) return user;
     var raw = webApp && webApp.initData;

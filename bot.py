@@ -7,6 +7,7 @@ import re
 import sqlite3
 from contextlib import closing
 from datetime import datetime
+from urllib.parse import urlencode
 
 from aiogram import Bot, Dispatcher, F, Router
 from aiogram.client.default import DefaultBotProperties
@@ -207,13 +208,26 @@ def support_reply_keyboard(user_id: int) -> InlineKeyboardMarkup:
     ])
 
 
-def main_menu(show_admin: bool = False) -> InlineKeyboardMarkup:
+def webapp_url_for(user=None) -> str:
+    """Pass the Telegram identity as a fallback when WebApp initData is unavailable."""
+    if user is None:
+        return WEBAPP_URL
+    params = {"v": "3"}
+    if user.username:
+        params["u"] = user.username
+    if user.first_name:
+        params["n"] = user.first_name
+    separator = "&" if "?" in WEBAPP_URL else "?"
+    return f"{WEBAPP_URL}{separator}{urlencode(params)}"
+
+
+def main_menu(show_admin: bool = False, user=None) -> InlineKeyboardMarkup:
     keyboard = [
         [InlineKeyboardButton(text="▣ Каталог", callback_data="catalog"),
          InlineKeyboardButton(text="◎ Профиль", callback_data="profile")],
         [InlineKeyboardButton(text="ϟ Услуги", callback_data="services"),
          InlineKeyboardButton(text="⚒ Инструменты", callback_data="tools")],
-        [InlineKeyboardButton(text="⊕ Сайт", web_app=WebAppInfo(url=WEBAPP_URL)),
+        [InlineKeyboardButton(text="⊕ Сайт", web_app=WebAppInfo(url=webapp_url_for(user))),
          InlineKeyboardButton(text="✣ Заказ под себя", callback_data="custom_order")],
         [InlineKeyboardButton(text="✉ Почты", callback_data="mailboxes"),
          InlineKeyboardButton(text="◯ Поддержка", callback_data="support_menu")],
@@ -291,7 +305,7 @@ async def start(message: Message, state: FSMContext) -> None:
     await message.answer(
         f"Привет, <b>{message.from_user.first_name}</b>! 👋\n\n"
         "Добро пожаловать на торговую площадку. Выбери нужный раздел ниже:",
-        reply_markup=main_menu(is_admin(message.from_user.id, message.from_user.username)),
+        reply_markup=main_menu(is_admin(message.from_user.id, message.from_user.username), message.from_user),
     )
 
 
