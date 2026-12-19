@@ -62,16 +62,15 @@
   }
 
   function openSearch() {
-    var screen = showScreen('search', 'Поиск', '<div class="mini-owned-card"><form class="mini-search-form"><label>Что ищем?<input class="mini-owned-input" type="search" name="query" required placeholder="Название товара или игры"></label><button class="mini-owned-submit" type="submit">Найти</button></form><p class="mini-owned-hint"></p></div><div class="mini-owned-results">Введите запрос и нажмите «Найти».</div>');
-    var form = screen.querySelector('.mini-search-form');
-    var input = form.querySelector('input');
-    form.onsubmit = function (event) {
-      event.preventDefault();
-      var query = input.value.trim();
-      if (!query) return;
-      screen.querySelector('.mini-owned-results').textContent = 'По запросу «' + query + '» откройте каталог Playerok для просмотра товаров.';
-    };
-    input.focus();
+    // Search belongs to the real Playerok page. Do not replace it with a
+    // custom overlay: close any Mini App screen and focus Playerok's own bar.
+    closeOwnedScreens();
+    var search = Array.prototype.find.call(document.querySelectorAll('input[type="search"]'), function (input) {
+      return input.placeholder === 'Поиск игр и приложений' || input.offsetParent !== null;
+    });
+    if (!search) return;
+    search.scrollIntoView({behavior:'smooth', block:'start'});
+    search.focus({preventScroll:true});
   }
 
   function openSell() {
