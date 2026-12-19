@@ -5,6 +5,23 @@
   var bound = new WeakSet();
   var observer;
 
+  function keepBottomNavigationAbove() {
+    var item = Array.prototype.find.call(document.querySelectorAll('a,button,[role="button"]'), function (element) {
+      return ['Поиск', 'Продать', 'Чаты', 'Профиль'].indexOf((element.textContent || '').trim()) !== -1;
+    });
+    if (!item) return;
+    var current = item;
+    while (current && current !== document.body) {
+      if (getComputedStyle(current).position === 'fixed') {
+        current.classList.add('mini-owned-bottom-nav');
+        current.style.setProperty('z-index', '3000', 'important');
+        current.style.setProperty('pointer-events', 'auto', 'important');
+        return;
+      }
+      current = current.parentElement;
+    }
+  }
+
   function escapeHtml(value) {
     return String(value).replace(/[&<>"']/g, function (char) {
       return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char];
@@ -34,6 +51,7 @@
     screen.dataset.kind = kind;
     screen.innerHTML = '<header class="mini-owned-head"><h1>' + title + '</h1></header>' + body;
     screen.classList.add('is-open');
+    keepBottomNavigationAbove();
     return screen;
   }
 
@@ -97,6 +115,7 @@
     profile.className = 'telegram-profile-screen is-open';
     profile.innerHTML = '<div class="telegram-profile-top"><button class="telegram-profile-menu" type="button" aria-label="Меню"><span></span><span></span><span></span></button><h1 class="telegram-profile-title">Профиль ' + escapeHtml(display) + '</h1></div><div class="telegram-profile-balance"><span class="telegram-profile-wallet" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M5 7.5A3.5 3.5 0 0 1 8.5 4H27a2 2 0 0 1 2 2v3H8.5A3.5 3.5 0 0 0 5 12.5z"/><path d="M4 11a3 3 0 0 1 3-3h20a2 2 0 0 1 2 2v15a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3z"/><path d="M20 15h9v7h-9a3.5 3.5 0 0 1 0-7"/><circle cx="21" cy="18.5" r="1"/></svg></span><b>0 ₽</b><span class="telegram-profile-balance-arrow">›</span></div><div class="telegram-profile-user"><div class="telegram-profile-avatar">' + avatar + '</div><div><h2 class="telegram-profile-name">' + escapeHtml(display) + '</h2><p class="telegram-profile-rating"><span class="telegram-profile-stars">★★★★★</span> &nbsp;нет отзывов</p><p class="telegram-profile-date">на Playerok с ' + new Date().toLocaleDateString('ru-RU', {month:'long',year:'numeric'}) + '</p></div></div><div class="telegram-profile-tabs"><button class="telegram-profile-tab active">Мои товары</button><button class="telegram-profile-tab">Покупки</button><button class="telegram-profile-tab">Продажи</button></div><div class="telegram-profile-subtabs"><button class="telegram-profile-subtab active">Активные</button><button class="telegram-profile-subtab">Завершённые</button></div><div class="telegram-profile-empty"><span class="emoji">🙄</span><h2>Нет товаров</h2><p>Пора выставить свой товар на продажу</p><button class="telegram-profile-sell" type="button">Выставить товар</button></div>';
     document.body.appendChild(profile);
+    keepBottomNavigationAbove();
     profile.querySelector('.telegram-profile-menu').onclick = function () { if (webApp && webApp.showAlert) webApp.showAlert('Меню профиля'); };
     profile.querySelector('.telegram-profile-sell').onclick = openSell;
     profile.querySelectorAll('.telegram-profile-tab').forEach(function (button) { button.onclick = function () { profile.querySelectorAll('.telegram-profile-tab').forEach(function (tab) { tab.classList.toggle('active', tab === button); }); }; });

@@ -109,6 +109,9 @@ body:has(.mini-owned-screen[data-kind="chats"].is-open)::after{content:"";positi
 .telegram-profile-screen.is-open{overflow-y:auto!important;overflow-x:hidden!important;scrollbar-width:none!important;-ms-overflow-style:none!important}
 html,body{overflow-x:hidden!important;scrollbar-width:none!important;-ms-overflow-style:none!important}
 html::-webkit-scrollbar,body::-webkit-scrollbar{display:none!important;width:0!important;height:0!important}
+.mini-owned-bottom-nav{z-index:3000!important;pointer-events:auto!important}
+.mini-owned-bottom-nav a,.mini-owned-bottom-nav button{pointer-events:auto!important}
+.mini-owned-screen.is-open,.telegram-profile-screen.is-open{pointer-events:auto!important}
 
 /* Avoid clipped chat rows and hide browser scroll indicators without disabling scroll. */
 .mini-owned-screen[data-kind="chats"]{width:100vw!important;max-width:100vw!important;box-sizing:border-box!important}
