@@ -11,8 +11,7 @@
   var user=window.TgUser&&window.TgUser.get?window.TgUser.get():telegramUser();
   function value(key,fallback){return user&&user[key]?user[key]:fallback}
   function profile(){
-    var existing=document.querySelector('.telegram-profile-screen');
-    if(existing){existing.classList.add('is-open');return}
+    var old=document.querySelector('.telegram-profile-screen');if(old)old.remove();
     var screen=document.createElement('section');screen.className='telegram-profile-screen is-open';screen.setAttribute('aria-label','Профиль Telegram');
     var fullName=[value('first_name','Telegram'),value('last_name','')].filter(Boolean).join(' '),username=value('username',''),displayUsername=username?'@'+username:(value('first_name','Telegram')),avatar=value('photo_url','');
     var month=new Date().toLocaleDateString('ru-RU',{month:'long',year:'numeric'});

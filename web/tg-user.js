@@ -17,6 +17,12 @@
       return fromInitData(new URLSearchParams(location.hash.replace(/^#/, '')).get('tgWebAppData'));
     } catch (e) { return null; }
   }
+  function fromTelegramStorage() {
+    try {
+      var params = parse(sessionStorage.getItem('__telegram__initParams'));
+      return params && params.tgWebAppData ? fromInitData(params.tgWebAppData) : null;
+    } catch (e) { return null; }
+  }
   function fromQuery() {
     try {
       var query = new URLSearchParams(location.search);
@@ -29,12 +35,13 @@
     try { return parse(sessionStorage.getItem('tg-user')); } catch (e) { return null; }
   }
 
-  var cached;
+  var cached = null;
   function load() {
     var sources = [
       tg && tg.initDataUnsafe && tg.initDataUnsafe.user,
       fromInitData(tg && tg.initData),
       fromHash(),
+      fromTelegramStorage(),
       fromQuery(),
       fromStorage()
     ];
