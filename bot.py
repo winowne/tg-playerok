@@ -208,11 +208,15 @@ def support_reply_keyboard(user_id: int) -> InlineKeyboardMarkup:
 
 
 def main_menu(show_admin: bool = False) -> InlineKeyboardMarkup:
-    store_button = InlineKeyboardButton(text="🛍 Открыть магазин", web_app=WebAppInfo(url=WEBAPP_URL))
     keyboard = [
-        [store_button],
-        [InlineKeyboardButton(text="💰 Каталог", callback_data="catalog"),
-         InlineKeyboardButton(text="👤 Профиль", callback_data="profile")],
+        [InlineKeyboardButton(text="▣ Каталог", callback_data="catalog"),
+         InlineKeyboardButton(text="◎ Профиль", callback_data="profile")],
+        [InlineKeyboardButton(text="ϟ Услуги", callback_data="services"),
+         InlineKeyboardButton(text="⚒ Инструменты", callback_data="tools")],
+        [InlineKeyboardButton(text="⊕ Сайт", web_app=WebAppInfo(url=WEBAPP_URL)),
+         InlineKeyboardButton(text="✣ Заказ под себя", callback_data="custom_order")],
+        [InlineKeyboardButton(text="✉ Почты", callback_data="mailboxes"),
+         InlineKeyboardButton(text="◯ Поддержка", callback_data="support_menu")],
     ]
     if show_admin:
         keyboard.append([InlineKeyboardButton(text="🛠 Админ-панель", callback_data="open_admin")])
@@ -780,6 +784,60 @@ async def catalog(callback: CallbackQuery) -> None:
         reply_markup=InlineKeyboardMarkup(inline_keyboard=[
             [InlineKeyboardButton(text="➕ Добавить NFT", callback_data="sell_nft")],
             [InlineKeyboardButton(text="⬅️ В главное меню", callback_data="main_menu")],
+        ]),
+    )
+    await callback.answer()
+
+
+@router.callback_query(F.data == "services")
+async def services_menu(callback: CallbackQuery) -> None:
+    await callback.message.edit_text(
+        "ϟ <b>Услуги</b>\n\nВыберите нужную услугу или напишите администратору.",
+        reply_markup=InlineKeyboardMarkup(inline_keyboard=[
+            [InlineKeyboardButton(text="Заказ под себя", callback_data="custom_order")],
+            [InlineKeyboardButton(text="Поддержка", callback_data="support_menu")],
+            [InlineKeyboardButton(text="⬅️ Главное меню", callback_data="main_menu")],
+        ]),
+    )
+    await callback.answer()
+
+
+@router.callback_query(F.data == "tools")
+async def tools_menu(callback: CallbackQuery) -> None:
+    await callback.message.edit_text(
+        "⚒ <b>Инструменты</b>\n\nПолезные инструменты площадки появятся здесь.",
+        reply_markup=back_menu(),
+    )
+    await callback.answer()
+
+
+@router.callback_query(F.data == "custom_order")
+async def custom_order(callback: CallbackQuery) -> None:
+    await callback.message.edit_text(
+        "✣ <b>Заказ под себя</b>\n\nОпишите, что нужно найти или сделать, и отправьте сообщение администратору в поддержку.",
+        reply_markup=InlineKeyboardMarkup(inline_keyboard=[
+            [InlineKeyboardButton(text="◯ Написать в поддержку", callback_data="support_menu")],
+            [InlineKeyboardButton(text="⬅️ Главное меню", callback_data="main_menu")],
+        ]),
+    )
+    await callback.answer()
+
+
+@router.callback_query(F.data == "mailboxes")
+async def mailboxes_menu(callback: CallbackQuery) -> None:
+    await callback.message.edit_text(
+        "✉ <b>Почты</b>\n\nРаздел с почтовыми аккаунтами пока находится в разработке.",
+        reply_markup=back_menu(),
+    )
+    await callback.answer()
+
+
+@router.callback_query(F.data == "support_menu")
+async def support_menu(callback: CallbackQuery) -> None:
+    await callback.message.edit_text(
+        "◯ <b>Поддержка</b>\n\nНапишите администратору, если нужна помощь с заказом или площадкой.",
+        reply_markup=InlineKeyboardMarkup(inline_keyboard=[
+            [InlineKeyboardButton(text="⬅️ Главное меню", callback_data="main_menu")],
         ]),
     )
     await callback.answer()
