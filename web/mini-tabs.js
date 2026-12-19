@@ -104,9 +104,7 @@
       };
     });
     screen.querySelector('.mini-chat-write').onclick = function () {
-      var supportButton = Array.prototype.find.call(document.querySelectorAll('button,a'), function (button) { return /написать в поддержку/i.test(button.textContent || ''); });
-      if (supportButton) supportButton.click();
-      else if (window.MiniSupportChat && window.MiniSupportChat.open) window.MiniSupportChat.open();
+      if (window.MiniSupportChat && window.MiniSupportChat.open) window.MiniSupportChat.open();
     };
   }
 
