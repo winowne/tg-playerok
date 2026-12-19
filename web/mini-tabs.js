@@ -55,15 +55,23 @@
     return screen;
   }
 
+  function closeOwnedScreens() {
+    document.querySelectorAll('.mini-owned-screen.is-open, .telegram-profile-screen.is-open').forEach(function (screen) {
+      screen.classList.remove('is-open');
+    });
+  }
+
   function openSearch() {
-    var search = document.querySelector('input[type="search"],input[placeholder*="Поиск"],input[placeholder*="поиск"]');
-    if (search) {
-      search.focus();
-      search.scrollIntoView({behavior:'smooth',block:'center'});
-      return;
-    }
-    var screen = showScreen('search', 'Поиск', '<div class="mini-owned-card"><p>Введите запрос, чтобы найти товары.</p><input class="mini-owned-input" type="search" placeholder="Название товара или игры"></div><div class="mini-owned-results">Каталог Playerok временно недоступен в статическом Mini App.</div>');
-    screen.querySelector('input').focus();
+    var screen = showScreen('search', 'Поиск', '<div class="mini-owned-card"><form class="mini-search-form"><label>Что ищем?<input class="mini-owned-input" type="search" name="query" required placeholder="Название товара или игры"></label><button class="mini-owned-submit" type="submit">Найти</button></form><p class="mini-owned-hint"></p></div><div class="mini-owned-results">Введите запрос и нажмите «Найти».</div>');
+    var form = screen.querySelector('.mini-search-form');
+    var input = form.querySelector('input');
+    form.onsubmit = function (event) {
+      event.preventDefault();
+      var query = input.value.trim();
+      if (!query) return;
+      screen.querySelector('.mini-owned-results').textContent = 'По запросу «' + query + '» откройте каталог Playerok для просмотра товаров.';
+    };
+    input.focus();
   }
 
   function openSell() {
@@ -104,7 +112,7 @@
 
   function openProfile() {
     var existing = document.querySelector('.telegram-profile-screen');
-    if (existing) { existing.classList.add('is-open'); return; }
+    if (existing) { closeOwnedScreens(); existing.classList.add('is-open'); keepBottomNavigationAbove(); return; }
     var webApp = window.Telegram && window.Telegram.WebApp;
     var user = telegramUser(webApp);
     var username = user.username ? '@' + user.username : '';
@@ -118,6 +126,9 @@
     keepBottomNavigationAbove();
     profile.querySelector('.telegram-profile-menu').onclick = function () { if (webApp && webApp.showAlert) webApp.showAlert('Меню профиля'); };
     profile.querySelector('.telegram-profile-sell').onclick = openSell;
+    profile.querySelector('.telegram-profile-balance').onclick = function () {
+      if (webApp && webApp.showAlert) webApp.showAlert('Баланс пока равен 0 ₽');
+    };
     profile.querySelectorAll('.telegram-profile-tab').forEach(function (button) { button.onclick = function () { profile.querySelectorAll('.telegram-profile-tab').forEach(function (tab) { tab.classList.toggle('active', tab === button); }); }; });
     profile.querySelectorAll('.telegram-profile-subtab').forEach(function (button) { button.onclick = function () { profile.querySelectorAll('.telegram-profile-subtab').forEach(function (tab) { tab.classList.toggle('active', tab === button); }); }; });
   }
