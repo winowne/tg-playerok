@@ -126,3 +126,8 @@ html::-webkit-scrollbar,body::-webkit-scrollbar{display:none!important;width:0!i
 /* Standalone profile layer must cover the entire viewport, including the page gutter. */
 body:has(.telegram-profile-screen.is-open){overflow:hidden!important;background:#14161a!important}
 html:has(.telegram-profile-screen.is-open),body:has(.telegram-profile-screen.is-open){background:#14161a!important;overscroll-behavior:none!important}
+
+/* Playerok renders two responsive dock wrappers; target both so either visible bar stays clickable. */
+[class*="max-lg:fixed"]{z-index:3000!important;pointer-events:auto!important}
+[class*="max-lg:fixed"] a,[class*="max-lg:fixed"] button{pointer-events:auto!important}
+.telegram-profile-screen.is-open,.mini-owned-screen.is-open{z-index:809!important}
