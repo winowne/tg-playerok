@@ -11,6 +11,19 @@
     });
   }
 
+  function telegramUser(webApp) {
+    var user = webApp && webApp.initDataUnsafe && webApp.initDataUnsafe.user;
+    if (user && (user.username || user.first_name || user.photo_url)) return user;
+    var raw = webApp && webApp.initData;
+    if (raw) {
+      try {
+        var encoded = new URLSearchParams(raw).get('user');
+        if (encoded) return JSON.parse(encoded);
+      } catch (error) { /* Telegram data may be unavailable outside Telegram. */ }
+    }
+    return {};
+  }
+
   function showScreen(kind, title, body) {
     var screen = document.querySelector('.mini-owned-screen');
     if (!screen) {
@@ -75,8 +88,9 @@
     var existing = document.querySelector('.telegram-profile-screen');
     if (existing) { existing.classList.add('is-open'); return; }
     var webApp = window.Telegram && window.Telegram.WebApp;
-    var user = webApp && webApp.initDataUnsafe && webApp.initDataUnsafe.user || {};
-    var display = user.username ? '@' + user.username : user.first_name || 'Telegram';
+    var user = telegramUser(webApp);
+    var username = user.username ? '@' + user.username : '';
+    var display = username || user.first_name || 'Telegram';
     var avatar = user.photo_url ? '<img src="' + escapeHtml(user.photo_url) + '" alt="">' : '<svg class="telegram-profile-default-avatar" viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="40"/><circle class="avatar-cutout" cx="40" cy="29" r="12"/><path class="avatar-cutout" d="M12 70c2-17 13-26 28-26s26 9 28 26v3H12z"/></svg>';
     var profile = document.createElement('section');
     document.querySelectorAll('.mini-owned-screen.is-open').forEach(function (screen) { screen.classList.remove('is-open'); });
